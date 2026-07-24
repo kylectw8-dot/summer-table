@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Summer Timetable — Pre-Form 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sand:#FFF8EC;
+    --card:#FFFFFF;
+    --navy:#233043;
+    --navy-soft:#5B6B84;
+    --sky:#3FA9DC;
+    --sky-soft:#E4F4FC;
+    --sun:#FFC23C;
+    --sun-soft:#FFF3D8;
+    --coral:#FF6B5E;
+    --coral-soft:#FFE7E4;
+    --leaf:#3FAE7E;
+    --leaf-soft:#E3F6ED;
+    --teal:#2FB6A8;
+    --teal-soft:#E1F6F3;
+    --grape:#8E7CC3;
+    --grape-soft:#EFEAFB;
+    --grey:#9AA5B1;
+    --grey-soft:#EEF1F4;
+    --line:#EAE3D4;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--sand);
+    font-family:'Nunito',sans-serif;
+    color:var(--navy);
+    padding:28px 16px 60px;
+  }
+  .wrap{max-width:760px;margin:0 auto;}
+
+  /* Header */
+  .hero{
+    position:relative;
+    background:linear-gradient(135deg,var(--sky) 0%, #6FC6E8 60%, var(--sun) 130%);
+    border-radius:24px;
+    padding:26px 26px 22px;
+    color:#fff;
+    overflow:hidden;
+    box-shadow:0 10px 30px -12px rgba(63,169,220,.55);
+  }
+  .hero::before{
+    content:"";
+    position:absolute; right:-30px; top:-40px;
+    width:150px;height:150px;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, #FFE9A8, var(--sun) 70%);
+    box-shadow:0 0 40px 6px rgba(255,194,60,.5);
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+    opacity:.9; margin:0 0 6px;
+  }
+  .hero h1{
+    font-family:'Baloo 2',sans-serif;
+    font-size:30px; margin:0 0 4px; font-weight:800;
+    text-shadow:0 2px 10px rgba(0,0,0,.08);
+  }
+  .hero p{margin:0; font-size:14px; max-width:440px; opacity:.95; line-height:1.5;}
+
+  /* Tabs */
+  .tabs{
+    display:flex; gap:8px; margin:18px 0 0; position:relative; z-index:1; flex-wrap:wrap;
+  }
+  .tab{
+    font-family:'Baloo 2',sans-serif;
+    font-weight:700; font-size:14px;
+    padding:9px 18px; border-radius:999px;
+    border:2px solid rgba(255,255,255,.55);
+    background:rgba(255,255,255,.18);
+    color:#fff; cursor:pointer;
+    transition:all .18s ease;
+  }
+  .tab.active{
+    background:#fff; color:var(--navy); border-color:#fff;
+  }
+  .reset-btn{
+    margin-left:auto;
+    font-family:'Nunito',sans-serif; font-weight:700; font-size:12.5px;
+    padding:8px 14px; border-radius:999px;
+    border:2px solid rgba(255,255,255,.55);
+    background:transparent; color:#fff; cursor:pointer;
+  }
+
+  /* Balance bar card */
+  .balance-card{
+    background:var(--card);
+    border-radius:20px;
+    padding:20px 22px;
+    margin-top:16px;
+    box-shadow:0 8px 24px -16px rgba(35,48,67,.35);
+  }
+  .balance-title{
+    font-family:'Baloo 2',sans-serif;
+    font-size:16px; font-weight:700; margin:0 0 4px;
+  }
+  .balance-sub{font-size:12.5px; color:var(--navy-soft); margin:0 0 14px;}
+  .bar{
+    display:flex; height:22px; border-radius:999px; overflow:hidden;
+    background:var(--grey-soft);
+  }
+  .bar div{height:100%;}
+  .legend{
+    display:flex; flex-wrap:wrap; gap:14px; margin-top:14px;
+  }
+  .legend-item{
+    display:flex; align-items:center; gap:7px;
+    font-size:12.5px; font-weight:700; color:var(--navy-soft);
+  }
+  .dot{width:10px;height:10px;border-radius:50%;flex:none;}
+  .legend-item b{color:var(--navy); font-weight:800;}
+
+  .status-badge{
+    display:inline-flex; align-items:center; gap:6px;
+    margin-top:14px; padding:7px 14px; border-radius:999px;
+    font-family:'Baloo 2',sans-serif; font-weight:700; font-size:13px;
+  }
+  .status-good{background:var(--leaf-soft); color:#227A54;}
+  .status-warn{background:var(--coral-soft); color:#C43E31;}
+
+  /* Progress */
+  .progress-row{
+    display:flex; align-items:center; justify-content:space-between;
+    margin:20px 2px 10px;
+  }
+  .progress-row h2{
+    font-family:'Baloo 2',sans-serif; font-size:17px; margin:0;
+  }
+  .progress-count{
+    font-family:'JetBrains Mono',monospace; font-size:13px;
+    background:var(--card); padding:5px 12px; border-radius:999px;
+    color:var(--navy-soft); font-weight:600;
+    box-shadow:0 2px 8px -4px rgba(35,48,67,.3);
+  }
+
+  /* Timeline */
+  .timeline{list-style:none; margin:0; padding:0;}
+  .block{
+    background:var(--card);
+    border-radius:16px;
+    padding:12px 14px;
+    margin-bottom:9px;
+    border-left:5px solid var(--grey);
+    box-shadow:0 4px 14px -10px rgba(35,48,67,.4);
+    transition:opacity .2s ease;
+  }
+  .block.done{opacity:.55;}
+  .block.done .act{text-decoration:line-through;}
+
+  .row-top{
+    display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+  }
+  .check{
+    flex:none; width:26px; height:26px;
+    border-radius:50%; border:2px solid var(--grey);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; background:#fff; font-size:14px; color:transparent;
+    transition:all .15s ease;
+  }
+  .icon-input{
+    flex:none; width:34px; height:30px; text-align:center;
+    font-size:17px; border:1px solid var(--line); border-radius:8px;
+    background:#fdfaf3; padding:0;
+  }
+  .time-input{
+    flex:none; font-family:'JetBrains Mono',monospace; font-size:12.5px; font-weight:600;
+    color:var(--navy-soft); border:1px solid var(--line); border-radius:8px;
+    padding:4px 5px; background:#fdfaf3; width:84px;
+  }
+  .time-sep{color:var(--navy-soft); font-size:12px; flex:none;}
+  .del-btn{
+    margin-left:auto; flex:none; width:26px; height:26px; border-radius:8px;
+    border:none; background:var(--coral-soft); color:var(--coral);
+    font-size:13px; font-weight:800; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .row-bottom{
+    display:flex; align-items:center; gap:10px; margin-top:8px;
+  }
+  .act{
+    font-family:'Baloo 2',sans-serif;
+    font-size:15px; font-weight:700;
+    outline:none; cursor:text; border-radius:6px; padding:2px 5px; margin-left:-5px;
+    flex:1; min-width:0;
+  }
+  .act:focus{background:var(--sky-soft);}
+  .tag-select{
+    font-size:10.5px; font-weight:800; text-transform:uppercase; letter-spacing:.04em;
+    padding:4px 8px; border-radius:999px; flex:none;
+    border:none; -webkit-appearance:none; appearance:none; cursor:pointer;
+  }
+
+  .add-btn{
+    display:block; width:100%; margin-top:6px;
+    font-family:'Baloo 2',sans-serif; font-weight:700; font-size:14px;
+    padding:12px; border-radius:14px; border:2px dashed var(--line);
+    background:transparent; color:var(--navy-soft); cursor:pointer;
+  }
+  .add-btn:hover{border-color:var(--sky); color:var(--sky);}
+
+  .hint{
+    text-align:center; font-size:12.5px; color:var(--navy-soft);
+    margin-top:22px; line-height:1.6;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <p class="eyebrow">Summer Holiday · Pre-Form 1</p>
+    <h1>☀️ My Balanced Day</h1>
+    <p>A default daily plan mixing Chinese, English &amp; Maths practice, basketball, and screen time. Tap the tabs, tick off what's done, and add, remove, retime or recolour any block to fit your day.</p>
+    <div class="tabs">
+      <button class="tab active" data-day="weekday">Weekday</button>
+      <button class="tab" data-day="weekend">Weekend</button>
+      <button class="reset-btn" id="resetBtn">↺ Reset to default</button>
+    </div>
+  </div>
+
+  <div class="balance-card">
+    <p class="balance-title">Today's balance</p>
+    <p class="balance-sub" id="balanceSub">How the day splits across study, sport, screens, meals, free time &amp; sleep</p>
+    <div class="bar" id="bar"></div>
+    <div class="legend" id="legend"></div>
+    <div id="statusBadge"></div>
+  </div>
+
+  <div class="progress-row">
+    <h2>Today's schedule</h2>
+    <span class="progress-count" id="progressCount">0 / 0 done</span>
+  </div>
+
+  <ul class="timeline" id="timeline"></ul>
+  <button class="add-btn" id="addBtn">+ Add an activity</button>
+
+  <p class="hint">Tap a name to rename it, tap the time to change it, or use the coloured dropdown to change its category. Use the ✕ to remove a block, or "+ Add an activity" to add a new one.</p>
+
+</div>
+
+<script>
+const CATS = {
+  study:  {label:"Study",  color:"#3FA9DC", soft:"#E4F4FC"},
+  sport:  {label:"Sport",  color:"#3FAE7E", soft:"#E3F6ED"},
+  screen: {label:"Screens",color:"#FF6B5E", soft:"#FFE7E4"},
+  meal:   {label:"Meals",  color:"#FFC23C", soft:"#FFF3D8"},
+  free:   {label:"Free time",color:"#2FB6A8", soft:"#E1F6F3"},
+  routine:{label:"Routine",color:"#9AA5B1", soft:"#EEF1F4"},
+  sleep:  {label:"Sleep",  color:"#8E7CC3", soft:"#EFEAFB"},
+};
+
+function mins(start,end){
+  const toM = t => { const [h,m]=t.split(":").map(Number); return h*60+m; };
+  let s = toM(start), e = toM(end);
+  if(e <= s) e += 24*60; // overnight (sleep block)
+  return e - s;
+}
+
+function item(start,end,name,cat,icon){ return {start,end,name,cat,icon,done:false}; }
+
+const DEFAULTS = {
+  weekday: [
+    item("09:30","10:00","Wake up & get ready","routine","☀️"),
+    item("10:00","10:30","Breakfast / brunch","meal","🥣"),
+    item("10:30","11:30","Chinese exercise","study","📖"),
+    item("11:30","11:45","Break","free","🌿"),
+    item("11:45","12:45","English exercise","study","📗"),
+    item("12:45","13:45","Lunch","meal","🍱"),
+    item("13:45","14:45","Maths exercise","study","🔢"),
+    item("14:45","15:30","YouTube time (afternoon break)","screen","📺"),
+    item("15:30","16:00","Free time / snack","free","🍉"),
+    item("16:00","17:15","Basketball practice","sport","🏀"),
+    item("17:15","17:45","Shower & rest","routine","🚿"),
+    item("17:45","18:45","Dinner","meal","🍽️"),
+    item("18:45","19:45","Roblox time","screen","🎮"),
+    item("19:45","20:45","Free time / hobby / reading","free","🎨"),
+    item("20:45","21:30","Wind down / family time","free","📚"),
+    item("21:30","22:00","Get ready for bed","routine","🪥"),
+    item("22:00","09:30","Sleep","sleep","😴"),
+  ],
+  weekend: [
+    item("09:30","10:00","Wake up & breakfast / brunch","meal","🥞"),
+    item("10:00","11:00","Family time / outdoor walk","free","🌳"),
+    item("11:00","11:30","Light review (pick 1 subject)","study","📝"),
+    item("11:30","12:30","Free play","free","🧩"),
+    item("12:30","13:30","Lunch","meal","🍜"),
+    item("13:30","15:00","Outing / hobby / errands","free","🎡"),
+    item("15:00","15:45","YouTube time (afternoon break)","screen","📺"),
+    item("15:45","17:00","Basketball / sport","sport","🏀"),
+    item("17:00","17:30","Shower & rest","routine","🚿"),
+    item("17:30","18:30","Dinner","meal","🍽️"),
+    item("18:30","19:30","Roblox time","screen","🎮"),
+    item("19:30","20:30","Free play / family activity","free","🎲"),
+    item("20:30","21:30","Wind down","free","📚"),
+    item("21:30","22:00","Get ready for bed","routine","🪥"),
+    item("22:00","09:30","Sleep","sleep","😴"),
+  ]
+};
+
+function clone(obj){ return JSON.parse(JSON.stringify(obj)); }
+
+let SCHEDULES = clone(DEFAULTS);
+let current = "weekday";
+
+function catOptions(selectedCat){
+  return Object.entries(CATS).map(([key,c])=>
+    `<option value="${key}" ${key===selectedCat?'selected':''}>${c.label}</option>`
+  ).join("");
+}
+
+function render(){
+  const data = SCHEDULES[current];
+  const timeline = document.getElementById('timeline');
+  timeline.innerHTML = "";
+
+  data.forEach((it,i)=>{
+    const c = CATS[it.cat];
+    const li = document.createElement('li');
+    li.className = 'block' + (it.done ? ' done' : '');
+    li.style.borderLeftColor = c.color;
+    li.innerHTML = `
+      <div class="row-top">
+        <div class="check ${it.done?'on':''}" style="background:${it.done?c.color:'#fff'};border-color:${c.color};color:${it.done?'#fff':'transparent'}">✓</div>
+        <input class="icon-input" value="${it.icon}" maxlength="4">
+        <input type="time" class="time-input" value="${it.start}">
+        <span class="time-sep">–</span>
+        <input type="time" class="time-input" value="${it.end}">
+        <button class="del-btn" title="Remove">✕</button>
+      </div>
+      <div class="row-bottom">
+        <div class="act" contenteditable="true" spellcheck="false">${it.name}</div>
+        <select class="tag-select" style="background:${c.soft};color:${c.color}">${catOptions(it.cat)}</select>
+      </div>
+    `;
+
+    li.querySelector('.check').addEventListener('click', ()=>{
+      it.done = !it.done; render();
+    });
+    li.querySelector('.icon-input').addEventListener('input', e=>{ it.icon = e.target.value; });
+    const timeInputs = li.querySelectorAll('.time-input');
+    timeInputs[0].addEventListener('change', e=>{ it.start = e.target.value; render(); });
+    timeInputs[1].addEventListener('change', e=>{ it.end = e.target.value; render(); });
+    li.querySelector('.del-btn').addEventListener('click', ()=>{
+      data.splice(i,1); render();
+    });
+    li.querySelector('.act').addEventListener('input', e=>{ it.name = e.target.textContent; });
+    li.querySelector('.tag-select').addEventListener('change', e=>{ it.cat = e.target.value; render(); });
+
+    timeline.appendChild(li);
+  });
+
+  document.getElementById('progressCount').textContent =
+    `${data.filter(it=>it.done).length} / ${data.length} done`;
+
+  renderBalance(data);
+}
+
+function renderBalance(data){
+  const totals = {};
+  data.forEach(it=>{ totals[it.cat] = (totals[it.cat]||0) + mins(it.start,it.end); });
+  const totalMins = Object.values(totals).reduce((a,b)=>a+b,0) || 1;
+
+  const bar = document.getElementById('bar');
+  bar.innerHTML = "";
+  Object.entries(totals).forEach(([cat,m])=>{
+    const seg = document.createElement('div');
+    seg.style.width = (m/totalMins*100) + "%";
+    seg.style.background = CATS[cat].color;
+    bar.appendChild(seg);
+  });
+
+  const legend = document.getElementById('legend');
+  legend.innerHTML = "";
+  Object.entries(totals).forEach(([cat,m])=>{
+    const h = m/60;
+    const hStr = h % 1 === 0 ? h + "h" : h.toFixed(1) + "h";
+    const el = document.createElement('div');
+    el.className = 'legend-item';
+    el.innerHTML = `<span class="dot" style="background:${CATS[cat].color}"></span>${CATS[cat].label} <b>${hStr}</b>`;
+    legend.appendChild(el);
+  });
+
+  const studyH = (totals.study||0)/60;
+  const sportH = (totals.sport||0)/60;
+  const screenH = (totals.screen||0)/60;
+  const sleepH = (totals.sleep||0)/60;
+  const badge = document.getElementById('statusBadge');
+  const good = studyH >= 2 && studyH <= 4 && sportH >= 0.75 && screenH <= 2 && sleepH >= 9;
+  badge.innerHTML = good
+    ? `<span class="status-badge status-good">✅ Nicely balanced day</span>`
+    : `<span class="status-badge status-warn">⚖️ Consider adjusting — screens ${screenH.toFixed(1)}h, sport ${sportH.toFixed(1)}h, sleep ${sleepH.toFixed(1)}h</span>`;
+}
+
+document.querySelectorAll('.tab').forEach(tab=>{
+  tab.addEventListener('click', ()=>{
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+    current = tab.dataset.day;
+    render();
+  });
+});
+
+document.getElementById('addBtn').addEventListener('click', ()=>{
+  SCHEDULES[current].push(item("12:00","12:30","New activity","free","⭐"));
+  render();
+});
+
+document.getElementById('resetBtn').addEventListener('click', ()=>{
+  if(confirm("Reset this day back to the default schedule? Your changes will be lost.")){
+    SCHEDULES[current] = clone(DEFAULTS[current]);
+    render();
+  }
+});
+
+render();
+</script>
+</body>
+</html>
